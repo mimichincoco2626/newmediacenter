@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>親子天下媒體中心｜即時新聞戰情室</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #111318;
+  --paper: #f8f8fa;
+  --accent: #e8344a;
+  --accent2: #1a56a0;
+  --teal: #0c8a6e;
+  --gold: #c9961a;
+  --muted: #6b7280;
+  --border: #e4e6eb;
+  --card-bg: #ffffff;
+  --hot-bg: #fff5f6;
+  --cwk-green: #0c8a6e;
+  --cwk-light: #f0faf6;
+  --cwk-border: #a7d9cc;
+  --header-bg: #f0f4ff;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Noto Sans TC', sans-serif;
+  min-height: 100vh;
+}
+
+/* ── MASTHEAD ── */
+.masthead {
+  background: linear-gradient(135deg, #ffffff 0%, #f0f4ff 40%, #e8eeff 100%);
+  border-bottom: 1px solid #d0d8f8;
+  position: relative;
+  overflow: hidden;
+}
+
+.masthead::after {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(232,52,74,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.masthead::before {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: 10%;
+  width: 400px; height: 200px;
+  background: radial-gradient(ellipse, rgba(26,86,160,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.masthead-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 28px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.logo-block { display: flex; flex-direction: column; gap: 0; }
+
+.logo-org {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--accent2);
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logo-org::before {
+  content: '';
+  display: inline-block;
+  width: 18px; height: 2px;
+  background: var(--accent);
+}
+
+.logo-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--ink);
+  letter-spacing: -0.5px;
+}
+
+.logo-title .highlight {
+  color: var(--accent);
+  position: relative;
+}
+
+.logo-subtitle {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 7px;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--accent);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.live-dot {
+  width: 5px; height: 5px;
+  background: white;
+  border-radius: 50%;
+  animation: livepulse 1.2s ease-in-out infinite;
+}
+
+@keyframes livepulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:0.5; transform:scale(1.4); }
+}
+
+.masthead-right { text-align: right; }
+
+.date-line {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: white;
+  border: 1.5px solid var(--border);
+  color: var(--ink);
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 16px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+}
+
+.refresh-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 2px 8px rgba(232,52,74,0.15);
+}
+
+.refresh-btn svg { transition: transform 0.4s; }
+.refresh-btn:hover svg { transform: rotate(180deg); }
+
+/* ── TOOLBAR ── */
+.toolbar {
+  background: white;
+  border-bottom: 2px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.toolbar-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  padding: 14px 20px;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  position: relative;
+  bottom: -2px;
+  white-space: nowrap;
+}
+
+.tab-btn:hover { color: var(--ink); }
+
+.tab-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 700;
+}
+
+/* ── MAIN ── */
+.main-wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 28px;
+}
+
+/* ── SEARCH ── */
+.search-zone {
+  margin-bottom: 28px;
+  animation: fadeUp 0.35s ease both;
+}
+
+.search-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.search-row {
+  display: flex;
+  gap: 0;
+  border: 2px solid var(--border);
+  background: white;
+  transition: border-color 0.2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.search-row:focus-within { border-color: var(--accent2); }
+
+.search-input {
+  flex: 1;
+  padding: 13px 18px;
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 14px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  outline: none;
+}
+
+.search-input::placeholder { color: #bbb; }
+
+.search-btn {
+  padding: 0 26px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+}
+
+.search-btn:hover { background: #c42540; }
+.search-btn.loading { background: var(--muted); cursor:not-allowed; }
+
+.quick-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 11px;
+}
+
+.quick-tag {
+  font-size: 11.5px;
+  padding: 4px 13px;
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 20px;
+  transition: all 0.15s;
+}
+
+.quick-tag:hover {
+  border-color: var(--accent2);
+  color: var(--accent2);
+  background: #eef4ff;
+}
+
+/* ── STATUS BAR ── */
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.status-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #d1d5db;
+  flex-shrink: 0;
+}
+
+.status-dot.active {
+  background: #10b981;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:0.5; transform:scale(1.4); }
+}
+
+.card-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.55;
+  margin-bottom: 8px;
+}
+
+.card-title a {
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.card-title a:hover { color: var(--accent); }
+
+.card-summary {
+  font-size: 13px;
+  line-height: 1.85;
+  color: #4b5563;
+  margin-bottom: 12px;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card-audience { font-size: 11px; color: var(--muted); }
+.card-audience span {
+  background: #f3f4f6;
+  padding: 2px 7px;
+  margin-left: 4px;
+  border-radius: 3px;
+  font-size: 10px;
+}
+
+.card-actions { display: flex; align-items: center; gap: 10px; }
+
+.read-link {
+  font-size: 12px;
+  color: var(--accent2);
+  text-decoration: none;
+  font-weight: 700;
+  transition: color 0.15s;
+}
+
+.read-link:hover { color: var(--accent); }
+
+.delete-btn:hover { color: var(--accent); background: var(--hot-bg); }
+
+/* ── BUZZ SECTION ── */
+.buzz-section { margin-top: 32px; padding-top: 28px; border-top: 2px solid var(--border); animation: fadeUp 0.4s ease 0.1s both; }
+
+.section-header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 18px; }
+
+.section-title { font-family: 'Noto Serif TC', serif; font-size: 20px; font-weight: 900; color: var(--ink); }
+
+.section-en { font-size: 11px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+
+.buzz-card {
+  background: var(--hot-bg);
+  border: 1.5px solid #fbd0d6;
+  border-left: 4px solid var(--accent);
+  padding: 22px 24px;
+  border-radius: 4px;
+  position: relative;
+}
+
+.buzz-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--accent);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 3px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.buzz-title { font-family: 'Noto Serif TC', serif; font-size: 18px; font-weight: 900; line-height: 1.45; margin-bottom: 10px; }
+
+.buzz-title a { color: var(--ink); text-decoration: none; }
+.buzz-title a:hover { color: var(--accent); }
+
+.buzz-desc { font-size: 13px; line-height: 1.9; color: #4b5563; margin-bottom: 16px; }
+
+.buzz-metrics {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  border-top: 1px solid #fbd0d6;
+  padding-top: 14px;
+}
+
+.metric { display: flex; flex-direction: column; gap: 2px; }
+.metric-label { font-size: 10px; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
+.metric-val { font-family: 'Noto Serif TC', serif; font-size: 17px; font-weight: 900; color: var(--accent); }
+.metric-sub { font-size: 10px; color: var(--muted); }
+
+/* ── CWK STYLES ── */
+.rank-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+
+.rank-item {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border: 1.5px solid var(--border);
+  padding: 13px 16px;
+  cursor: pointer;
+  transition: all 0.18s;
+  border-radius: 4px;
+}
+
+.rank-item:hover { border-color: var(--cwk-green); box-shadow: 0 2px 10px rgba(12,138,110,0.1); }
+.rank-item.selected { border-color: var(--cwk-green); border-width: 2px; background: var(--cwk-light); }
+.rank-item.rank-1 { border-left: 4px solid var(--cwk-green); }
+
+.rank-num { font-family: 'DM Serif Display', serif; font-size: 16px; color: #d1d5db; text-align: center; }
+.rank-item.rank-1 .rank-num { color: var(--cwk-green); font-size: 18px; }
+.rank-item.rank-2 .rank-num { color: var(--gold); }
+
+.rank-title { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-bottom: 4px; line-height: 1.4; }
+.rank-tag-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.rank-tag { font-size: 10px; padding: 1px 7px; background: #f3f4f6; color: var(--muted); border-radius: 3px; }
+
+.rank-cwk-fit {
+  font-size: 10px; padding: 1px 7px;
+  border: 1px solid var(--cwk-border);
+  color: var(--cwk-green);
+  background: var(--cwk-light);
+  font-weight: 700;
+  border-radius: 3px;
+}
+
+.rank-score-col { text-align: right; min-width: 52px; }
+.rank-score-num { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--accent); }
+.rank-score-bar { height: 3px; background: var(--border); margin-top: 4px; border-radius: 2px; overflow: hidden; }
+.rank-score-fill { height: 100%; background: linear-gradient(90deg, var(--cwk-green), #6ee7b7); border-radius: 2px; transition: width 0.8s ease; }
+
+.cwk-rec-panel {
+  background: var(--cwk-light);
+  border: 2px solid var(--cwk-green);
+  padding: 26px;
+  border-radius: 4px;
+  animation: fadeUp 0.25s ease both;
+  position: relative;
+  margin-top: 32px;
+}
+
+.cwk-rec-panel::before {
+  content: '✏️ 今日選題推薦';
+  position: absolute;
+  top: -14px; left: 20px;
+  background: var(--cwk-green);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 13px;
+  border-radius: 3px;
+  letter-spacing: 1px;
+}
+
+.cwk-rec-topic { font-family: 'Noto Serif TC', serif; font-size: 20px; font-weight: 900; line-height: 1.4; color: var(--ink); margin-bottom: 6px; }
+.cwk-rec-why { font-size: 12.5px; color: var(--cwk-green); font-weight: 700; margin-bottom: 14px; letter-spacing: 0.3px; }
+.cwk-rec-body { font-size: 13px; line-height: 1.95; color: #374151; margin-bottom: 18px; }
+
+.cwk-article-ideas { background: white; border: 1px solid var(--cwk-border); padding: 16px 18px; margin-bottom: 16px; border-radius: 4px; }
+.cwk-ideas-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: var(--cwk-green); text-transform: uppercase; margin-bottom: 12px; }
+
+.idea-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 9px; font-size: 13px; line-height: 1.6; color: var(--ink); }
+.idea-icon { flex-shrink: 0; width: 18px; height: 18px; background: var(--cwk-green); color: white; font-size: 10px; font-weight: 900; display: flex; align-items: center; justify-content: center; border-radius: 3px; margin-top: 2px; }
+
+.cwk-metrics-row { display: flex; gap: 18px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--cwk-border); }
+.cwk-metric-chip { display: flex; flex-direction: column; gap: 2px; }
+.chip-label { font-size: 10px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+.chip-val { font-family: 'Noto Serif TC', serif; font-size: 15px; font-weight: 900; color: var(--cwk-green); }
+
+.cwk-generate-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--cwk-green);
+  color: white;
+  border: none;
+  padding: 12px 0;
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 16px;
+  transition: background 0.2s;
+  width: 100%;
+  border-radius: 4px;
+}
+
+.cwk-generate-btn:hover { background: #0a7560; }
+.cwk-generate-btn:disabled { background: var(--muted); cursor: not-allowed; }
+
+/* ── LOADING / EMPTY ── */
+.loading-state { text-align: center; padding: 56px 20px; color: var(--muted); }
+.loading-spinner { width: 30px; height: 30px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.75s linear infinite; margin: 0 auto 14px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-dots::after { content:''; animation: dots 1.5s steps(4,end) infinite; }
+@keyframes dots { 0%{content:''} 25%{content:'．'} 50%{content:'．．'} 75%{content:'．．．'} 100%{content:''} }
+
+.empty-state { text-align: center; padding: 52px 20px; color: var(--muted); border: 1.5px dashed var(--border); border-radius: 4px; }
+.empty-icon { font-size: 36px; margin-bottom: 12px; opacity: 0.35; }
+.empty-text { font-family: 'Noto Serif TC', serif; font-size: 15px; margin-bottom: 6px; color: var(--ink); }
+.empty-sub { font-size: 12px; color: var(--muted); }
+
+.cwk-empty { text-align: center; padding: 44px 20px; border: 1.5px dashed var(--cwk-border); border-radius: 4px; color: var(--muted); }
+
+/* ── PANELS ── */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ── FOOTER ── */
+.page-footer { max-width: 960px; margin: 36px auto 0; padding: 18px 28px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.footer-text { font-size: 11px; color: var(--muted); }
+.footer-note { font-size: 10px; color: #d1d5db; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+
+.error-banner { background: #fff0f0; border: 1px solid #fecdd3; border-left: 4px solid var(--accent); padding: 12px 16px; font-size: 12.5px; color: #be123c; margin-bottom: 16px; border-radius: 3px; }
+
+/* ── DRAFT TAB ── */
+.draft-wrap { max-width: 720px; }
+
+.draft-intro {
+  font-size: 13px; color: var(--muted); line-height: 1.85;
+  margin-bottom: 22px; padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.draft-card {
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  padding: 24px 26px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+.draft-field-label {
+  font-size: 12px; font-weight: 700; color: var(--ink);
+  letter-spacing: 0.3px; margin-bottom: 8px;
+}
+
+.req { color: var(--accent); }
+
+.draft-input {
+  width: 100%;
+  padding: 11px 14px;
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 14px;
+  border: 1.5px solid var(--border);
+  color: var(--ink);
+  background: #fafafa;
+  outline: none;
+  border-radius: 4px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.draft-input:focus { border-color: var(--accent2); background: white; }
+.draft-input::placeholder { color: #bbb; }
+
+.draft-reader-chips {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+
+.chip-check {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12px; color: var(--ink);
+  background: #f3f4f6; border: 1.5px solid var(--border);
+  padding: 5px 12px; border-radius: 20px; cursor: pointer;
+  transition: all 0.15s; user-select: none;
+}
+
+.chip-check:has(input:checked) {
+  background: #eef4ff; border-color: var(--accent2); color: var(--accent2); font-weight: 700;
+}
+
+.chip-check input { display: none; }
+
+.draft-type-row {
+  display: flex; gap: 10px; flex-wrap: wrap;
+}
+
+.type-radio {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; cursor: pointer;
+  background: #f3f4f6; border: 1.5px solid var(--border);
+  padding: 8px 16px; border-radius: 4px;
+  transition: all 0.15s; user-select: none;
+}
+
+.type-radio:has(input:checked) {
+  background: #fff5f6; border-color: var(--accent); color: var(--accent); font-weight: 700;
+}
+
+.type-radio input { display: none; }
+
+.draft-search-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; margin-top: 20px;
+  background: linear-gradient(135deg, var(--accent) 0%, #c42540 100%);
+  color: white; border: none;
+  padding: 14px 0;
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 14.5px; font-weight: 700;
+  cursor: pointer; border-radius: 5px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 14px rgba(232,52,74,0.3);
+  transition: all 0.2s;
+}
+
+.draft-search-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(232,52,74,0.35); }
+.draft-search-btn:active { transform: translateY(0); }
+.draft-search-btn:disabled { background: linear-gradient(135deg, #9ca3af, #6b7280); box-shadow: none; cursor: not-allowed; transform: none; }
+
+/* Quick fill */
+.draft-quickfill {
+  background: #f0f4ff; border: 1.5px solid #c3d9f8;
+  border-radius: 5px; padding: 14px 18px; margin-bottom: 20px;
+}
+
+.quickfill-label {
+  font-size: 11px; font-weight: 700; color: var(--accent2);
+  letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px;
+}
+
+.quickfill-list { display: flex; flex-direction: column; gap: 6px; }
+
+.quickfill-item {
+  display: flex; align-items: center; gap: 10px;
+  background: white; border: 1px solid #c3d9f8;
+  padding: 9px 14px; border-radius: 4px; cursor: pointer;
+  font-size: 13px; transition: all 0.15s;
+}
+
+.quickfill-item:hover { border-color: var(--accent2); background: #eef4ff; }
+
+.quickfill-tag {
+  font-size: 10px; padding: 1px 7px; border-radius: 3px;
+  background: #dbeafe; color: var(--accent2); font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Progress */
+.draft-progress-wrap {
+  background: white; border: 1.5px solid var(--border);
+  border-radius: 6px; padding: 30px 28px; margin-bottom: 20px;
+}
+
+.progress-steps { display: flex; flex-direction: column; gap: 18px; }
+
+.prog-step {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 13.5px; color: var(--muted); transition: color 0.3s;
+}
+
+.prog-step.done { color: var(--teal); }
+.prog-step.active { color: var(--ink); font-weight: 700; }
+
+.prog-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--border); flex-shrink: 0; transition: all 0.3s;
+}
+
+.prog-dot.active { background: var(--accent); animation: pulse 1.2s infinite; }
+.prog-dot.done { background: var(--teal); animation: none; }
+
+/* Output */
+.draft-output-header {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
+}
+
+.draft-output-meta { font-size: 12px; color: var(--muted); }
+.draft-output-meta strong { color: var(--ink); }
+
+.draft-output-actions { display: flex; gap: 8px; }
+
+.draft-action-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12px; font-weight: 700; padding: 7px 14px;
+  border-radius: 4px; cursor: pointer; transition: all 0.15s;
+  font-family: 'Noto Sans TC', sans-serif;
+}
+
+.copy-btn {
+  background: var(--accent2); color: white; border: none;
+}
+.copy-btn:hover { background: #1348a0; }
+.copy-btn.copied { background: var(--teal); }
+
+.reset-btn {
+  background: white; color: var(--muted);
+  border: 1.5px solid var(--border);
+}
+.reset-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+/* Article box - renders the draft beautifully */
+.draft-article-box {
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  padding: 36px 40px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+  animation: fadeUp 0.4s ease both;
+  line-height: 1.9;
+}
+
+.draft-article-box h1 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 26px; font-weight: 900;
+  line-height: 1.45; color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.draft-article-box .article-lead {
+  font-size: 15.5px; font-weight: 500;
+  color: #374151; line-height: 1.85;
+  border-left: 3px solid var(--accent);
+  padding-left: 16px; margin: 16px 0 24px;
+  font-style: italic;
+}
+
+.draft-article-box h2 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 18px; font-weight: 700;
+  color: var(--ink); margin: 28px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--border);
+}
+
+.draft-article-box p {
+  font-size: 14px; color: #374151;
+  line-height: 2.05; margin-bottom: 14px;
+}
+
+.draft-article-box .article-meta {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  font-size: 11px; color: var(--muted);
+  margin-bottom: 20px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.draft-article-box .article-meta span {
+  display: flex; align-items: center; gap: 4px;
+}
+
+/* SEO Panel */
+.draft-seo-panel {
+  background: #f0faf6;
+  border: 1.5px solid var(--cwk-border);
+  border-radius: 6px; padding: 20px 24px;
+  margin-top: 16px; animation: fadeUp 0.4s ease 0.15s both;
+}
+
+.seo-panel-title {
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  color: var(--cwk-green); text-transform: uppercase; margin-bottom: 14px;
+}
+
+.seo-items { display: flex; flex-direction: column; gap: 10px; }
+
+.seo-item { display: flex; gap: 10px; align-items: flex-start; font-size: 12.5px; }
+
+.seo-label {
+  flex-shrink: 0; width: 96px;
+  font-weight: 700; color: var(--cwk-green);
+}
+
+.seo-val { color: #374151; line-height: 1.65; }
+
+.seo-keywords { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+
+.seo-kw {
+  font-size: 11px; padding: 2px 9px;
+  background: white; border: 1px solid var(--cwk-border);
+  color: var(--cwk-green); border-radius: 20px; font-weight: 700;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){
+  .logo-title { font-size: 22px; }
+  .search-btn { padding: 0 16px; font-size: 12px; }
+  .masthead-inner { flex-direction: column; align-items: flex-start; }
+  .masthead-right { text-align: left; }
+  
+  .tab-btn { padding: 12px 13px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="logo-block">
+      <div class="logo-org">親子天下媒體中心 · CWP Media Center</div>
+      <div class="logo-title">即時新聞<span class="highlight">戰情室</span></div>
+      <div class="logo-subtitle">
+        <span class="live-pill"><span class="live-dot"></span>LIVE</span>
+        AI 驅動教育新聞策展 · 社群選題分析
+      </div>
+    </div>
+    <div class="masthead-right">
+      <div class="date-line" id="dateDisplay">載入中⋯</div>
+      <button class="refresh-btn" onclick="loadDefaultNews()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0018.49 15"/></svg>
+        重新整理今日新聞
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- TOOLBAR -->
+<nav class="toolbar">
+  <div class="toolbar-inner">
+    <button class="tab-btn active" data-tab="news" onclick="switchTab('news',this)">📰 今日選文</button>
+    <button class="tab-btn" data-tab="buzz" onclick="switchTab('buzz',this)">🔥 聲量追蹤</button>
+    <button class="tab-btn" data-tab="cwk" onclick="switchTab('cwk',this)">✏️ 親子天下選題</button>
+    <button class="tab-btn" data-tab="draft" onclick="switchTab('draft',this)">✍️ 即時草稿</button>
+    <button class="tab-btn" data-tab="about" onclick="switchTab('about',this)">⚙️ 說明</button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main-wrap">
+
+  <!-- TAB: 今日選文 -->
+  <div id="tab-news" class="panel active">
+    <div class="search-zone">
+      <span class="search-label">🔍 AI 即時搜尋今日新聞</span>
+      <div class="search-row">
+        <input class="search-input" id="searchInput" type="text" placeholder="輸入關鍵字，例：會考政策、霸凌、AI教育、特教…">
+        <button class="search-btn" id="searchBtn" onclick="runSearch()">搜尋今日新聞</button>
+      </div>
+      <div class="quick-tags">
+        <span class="quick-tag" onclick="setTag('教育政策')">教育政策</span>
+        <span class="quick-tag" onclick="setTag('親子教養')">親子教養</span>
+        <span class="quick-tag" onclick="setTag('校園霸凌')">校園霸凌</span>
+        <span class="quick-tag" onclick="setTag('升學考試')">升學考試</span>
+        <span class="quick-tag" onclick="setTag('AI與教育')">AI 與教育</span>
+        <span class="quick-tag" onclick="setTag('特殊教育')">特殊教育</span>
+        <span class="quick-tag" onclick="setTag('雙語教育')">雙語教育</span>
+        <span class="quick-tag" onclick="setTag('幼兒教育')">幼兒教育</span>
+      </div>
+    </div>
+
+    <div class="status-bar" id="statusBar">
+      <div class="status-dot" id="statusDot"></div>
+      <span id="statusText">點擊「重新整理今日新聞」或輸入關鍵字搜尋</span>
+    </div>
+
+    <div id="newsContainer">
+      <div class="empty-state">
+        <div class="empty-icon">📖</div>
+        <div class="empty-text">今日新聞尚未載入</div>
+        <div class="empty-sub">點擊版頭「重新整理今日新聞」按鈕，或在上方搜尋框輸入關鍵字</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: 聲量追蹤 -->
+  <div id="tab-buzz" class="panel">
+    <div class="buzz-section">
+      <div class="section-header">
+        <div class="section-title">社群聲量監控</div>
+        <div class="section-en">Social Buzz Tracker</div>
+      </div>
+      <div id="buzzContainer">
+        <div class="empty-state">
+          <div class="empty-icon">📡</div>
+          <div class="empty-text">請先載入今日新聞</div>
+          <div class="empty-sub">AI 將自動分析並推薦今日最值得追蹤的教育新聞</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: 親子天下選題 -->
+  <div id="tab-cwk" class="panel">
+    <div style="padding-top:4px;">
+      <div class="section-header" style="margin-bottom:4px;">
+        <div class="section-title">親子天下社群選題推薦</div>
+        <div class="section-en">CW Kids Editorial Pick</div>
+      </div>
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:22px; line-height:1.75;">
+        依據今日議題在台灣社群的網路討論聲量、親子天下讀者關聯度與文章可行性，AI 自動排出最值得今天發文的選題。<br>
+      </p>
+      <div id="cwkRankList">
+        <div class="cwk-empty">
+          <div style="font-size:28px; margin-bottom:10px; opacity:0.3">✏️</div>
+          <div style="font-family:'Noto Serif TC',serif; font-size:14px; color:var(--ink); margin-bottom:5px;">請先載入今日新聞</div>
+          <div style="font-size:12px;">前往「今日選文」載入或新增新聞後，選題推薦將自動出現</div>
+        </div>
+      </div>
+      <div id="cwkRecPanel" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- TAB: 即時草稿 -->
+  <div id="tab-draft" class="panel">
+    <div class="draft-wrap">
+
+      <!-- STEP 1: 選題輸入 -->
+      <div class="draft-step" id="draftStep1">
+        <div class="section-header" style="margin-bottom:6px;">
+          <div class="section-title">即時新聞草稿生成器</div>
+          <div class="section-en">AI News Draft Writer</div>
+        </div>
+        <p class="draft-intro">輸入你今天想處理的選題，AI 會先搜集最新網路資訊，再自動撰寫一篇符合 SEO／AIEO 格式、約 1000 字的即時新聞草稿。</p>
+
+        <div class="draft-card">
+          <div class="draft-field-label">📌 選題標題或關鍵字 <span class="req">*</span></div>
+          <input class="draft-input" id="draftTopic" type="text" placeholder="例：師大教授復課案、特教班級人數調降、AI選系趨勢…" />
+
+          <div class="draft-field-label" style="margin-top:16px;">🎯 新聞角度（選填）</div>
+          <input class="draft-input" id="draftAngle" type="text" placeholder="例：家長如何因應？制度為何失靈？孩子可以怎麼做？" />
+
+          <div class="draft-field-label" style="margin-top:16px;">👥 目標讀者</div>
+          <div class="draft-reader-chips">
+            <label class="chip-check"><input type="checkbox" value="國小家長" checked> 國小家長</label>
+            <label class="chip-check"><input type="checkbox" value="國高中家長" checked> 國高中家長</label>
+            <label class="chip-check"><input type="checkbox" value="教師"> 教師</label>
+            <label class="chip-check"><input type="checkbox" value="大學生"> 大學生</label>
+            <label class="chip-check"><input type="checkbox" value="教育工作者"> 教育工作者</label>
+          </div>
+
+          <div class="draft-field-label" style="margin-top:16px;">📋 文章類型</div>
+          <div class="draft-type-row">
+            <label class="type-radio"><input type="radio" name="draftType" value="breaking" checked> <span>⚡ 即時新聞</span></label>
+            <label class="type-radio"><input type="radio" name="draftType" value="explainer"> <span>📖 深度解析</span></label>
+            <label class="type-radio"><input type="radio" name="draftType" value="guide"> <span>🧭 家長行動指南</span></label>
+          </div>
+
+          <button class="draft-search-btn" id="draftSearchBtn" onclick="startDraftSearch()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            一鍵搜集資料並撰寫草稿
+          </button>
+        </div>
+
+        <!-- 快速帶入今日選文 -->
+        <div class="draft-quickfill" id="draftQuickfill" style="display:none;">
+          <div class="quickfill-label">⚡ 從今日選文快速帶入</div>
+          <div class="quickfill-list" id="quickfillList"></div>
+        </div>
+      </div>
+
+      <!-- STEP 2: 進度狀態 -->
+      <div class="draft-progress-wrap" id="draftProgress" style="display:none;">
+        <div class="progress-steps">
+          <div class="prog-step" id="prog1">
+            <div class="prog-dot active"></div>
+            <div class="prog-text">🔍 搜集最新網路資訊中<span class="loading-dots"></span></div>
+          </div>
+          <div class="prog-step" id="prog2">
+            <div class="prog-dot"></div>
+            <div class="prog-text">📊 分析資料與建立架構</div>
+          </div>
+          <div class="prog-step" id="prog3">
+            <div class="prog-dot"></div>
+            <div class="prog-text">✍️ 撰寫 1000 字 SEO 草稿</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: 草稿輸出 -->
+      <div id="draftOutput" style="display:none;">
+        <div class="draft-output-header">
+          <div class="draft-output-meta" id="draftOutputMeta"></div>
+          <div class="draft-output-actions">
+            <button class="draft-action-btn copy-btn" onclick="copyDraft()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              複製全文
+            </button>
+            <button class="draft-action-btn reset-btn" onclick="resetDraft()">
+              ↩ 重新輸入
+            </button>
+          </div>
+        </div>
+        <div class="draft-article-box" id="draftArticleBox"></div>
+        <div class="draft-seo-panel" id="draftSeoPanel"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TAB: 說明 -->
+  <div id="tab-about" class="panel">
+    <div style="max-width:580px; padding-top:4px;">
+      <div class="section-header" style="margin-bottom:22px;">
+        <div class="section-title">使用說明</div>
+        <div class="section-en">How to Use</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="background:white;border:1px solid var(--border);padding:18px 22px;border-radius:4px;">
+          <div style="font-weight:700;margin-bottom:8px;font-size:13.5px;color:var(--accent2);">🔄 每日使用流程</div>
+          <ol style="font-size:13px;line-height:2.1;color:#4b5563;padding-left:18px;">
+            <li>每天開啟工具，點版頭「重新整理今日新聞」取得 AI 精選</li>
+            <li>或在搜尋框輸入關鍵字進行自訂搜尋</li>
+            <li>切換「✏️ 親子天下選題」查看今日最值得發文的議題推薦</li>
+            <li>切換「✍️ 即時草稿」，選擇選題後一鍵生成 1000 字 SEO 新聞草稿</li>
+          </ol>
+        </div>
+        
+    </div>
+  </div>
+
+</main>
+
+<footer class="page-footer">
+  <div class="footer-text">親子天下媒體中心｜即時新聞戰情室</div>
+  <div class="footer-note">由 Claude AI 驅動 · 新聞來源自各大台灣媒體</div>
+</footer>
+
+<script>
+// ── DATE ──
+const today = new Date();
+document.getElementById('dateDisplay').textContent =
+  today.toLocaleDateString('zh-TW',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+
+// ── TABS ──
+function switchTab(name, el) {
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  el.classList.add('active');
+}
+
+function setTag(t){ document.getElementById('searchInput').value=t; runSearch(); }
+
+// ── NEWS STORE ──
+let newsStore = [];
+
+// ── DEFAULT DATA ──
+const defaultNews = [
+  { num:'01', title:'涉女足抽血案師大教授仍開課 教育部急令暫停授課', source:'自由時報 · 聯合新聞網', date:'2026/03/04–05', tag:'校園倫理', summary:'台師大女足抽血案涉事教授陳忠慶，遭停聘三年決議後不到半年即復出開設三門課程。《知新聞》獨家揭露後，教育部強調校方補件程序延宕，已正式要求台師大暫停其排課，並限期補正資料，引發社會高度關注。', audience:['家長','教師','關注學術倫理者'], url:'https://news.ltn.com.tw/news/life/breakingnews/5358452', buzz:9.2 },
+  { num:'02', title:'115 學年學測成績公布｜成大「跨域彈性學制」吸引文理生跨界探索', source:'自由時報', date:'2026/03/03', tag:'升學制度', summary:'學測成績公布後，各大學招生方式備受矚目。成功大學自 113 學年度起推動「跨域彈性學制」，整合全校 47 個系所，讓學生自主規劃 128 學分，打破文理分組界線，被視為回應 AI 時代人才需求的關鍵策略。', audience:['高中生','家長','升學輔導老師'], url:'https://features.ltn.com.tw/GSAT/2026/article/breakingnews/5357352', buzz:7.1 },
+  { num:'03', title:'AI 時代文組也能贏？非理工 5 大領域科系具備潛力', source:'自由時報', date:'2026/02/25', tag:'選系趨勢', summary:'學測成績公布當日，選系分析引發熱烈討論。專家指出歷史、新聞大傳、都市計畫、財金、農業等五大文社科領域，因具備「脈絡建構」與「詮釋能力」，在 AI 時代反而成稀缺競爭力，顛覆傳統「選理科比較有用」觀念。', audience:['高中生','家長','文組學生'], url:'https://features.ltn.com.tw/GSAT/2026/article/paper/1744555', buzz:6.8 },
+  { num:'04', title:'特教生增加、普通班壓力大，教育部要求各校依法調降班級人數', source:'聯合新聞網', date:'2026/03月初', tag:'特殊教育', summary:'近年特殊教育學生持續增加，多數採「融合教育」方式進入普通班，使教師負擔加重。教育部已發函各縣市，依法妥適調整班級人數，每班可降 1 至 3 人，為近年特教政策中重要的結構性調整。', audience:['家長','教師','特教工作者'], url:'https://udn.com/news/cate/2/11195', buzz:6.2 },
+  { num:'05', title:'7 企業認養偏鄉學校，數位閱讀資源送進全台 20 校', source:'自由時報', date:'2026/02/26', tag:'教育平權', summary:'為彌平城鄉數位落差，春水堂科技娛樂啟動「數位平權」公益計畫，成功媒合 7 家企業，將數位閱讀與線上學習資源送進花蓮、台東等 8 縣市共 20 所偏鄉及棒球特色學校，獲多位立委與體育界人士共同見證。', audience:['家長','教育工作者','關心城鄉差距者'], url:'https://market.ltn.com.tw/article/18252', buzz:5.4 }
+];
+
+// ── RENDER NEWS ──
+function renderNews(items, keyword=''){
+  const container = document.getElementById('newsContainer');
+  if(!items||items.length===0){
+    container.innerHTML=`<div class="empty-state"><div class="empty-icon">🔍</div><div class="empty-text">找不到「${keyword}」相關的今日新聞</div><div class="empty-sub">請嘗試其他關鍵字，或點版頭「重新整理今日新聞」</div></div>`;
+    return;
+  }
+  container.innerHTML=`<div class="news-grid">${
+    items.map((n,i)=>`
+      <div class="news-card" style="animation-delay:${i*0.05}s">
+        <div class="card-meta">
+          <span class="card-number">${n.num}</span>
+          <span class="card-source">${n.source}</span>
+          <span class="card-tag">${n.tag}</span>
+          <span class="card-date">${n.date}</span>
+        </div>
+        <div class="card-title"><a href="${n.url}" target="_blank">${n.title}</a></div>
+        <div class="card-summary">${n.summary}</div>
+        <div class="card-footer">
+          <div class="card-audience">👥 適合：${n.audience.map(a=>`<span>${a}</span>`).join('')}</div>
+          
+            <a class="read-link" href="${n.url}" target="_blank">閱讀全文 →</a>
+        </div>
+      </div>`).join('')
+  }</div>`;
+  renderBuzz(items);
+  renderCwkRank(items);
+}
+
+// ── LOAD DEFAULT ──
+function loadDefaultNews(){
+  newsStore = defaultNews.map(n=>({...n}));
+  setStatus('active',`已載入 ${today.toLocaleDateString('zh-TW')} 精選新聞 · ${newsStore.length} 則`);
+  renderNews(newsStore);
+}
+
+// ── AI SEARCH ──
+async function runSearch(){
+  const keyword = document.getElementById('searchInput').value.trim();
+  if(!keyword){ loadDefaultNews(); return; }
+
+  const btn = document.getElementById('searchBtn');
+  btn.classList.add('loading'); btn.textContent='搜尋中…';
+  setStatus('active',`正在以 AI 搜尋「${keyword}」相關教育新聞…`);
+
+  document.getElementById('newsContainer').innerHTML=`<div class="loading-state"><div class="loading-spinner"></div><div class="loading-text">AI 正在搜尋「${keyword}」<span class="loading-dots"></span></div></div>`;
+
+  try {
+    const todayStr = today.toLocaleDateString('zh-TW');
+    const prompt=`你是台灣教育新聞策展助理。今天是 ${todayStr}。請根據關鍵字「${keyword}」，搜尋並列出3–5則近7天內台灣主流媒體的教育教養相關新聞。只回傳JSON，不要說明文字：
+[{"num":"01","title":"...","source":"...","date":"2026/XX/XX","tag":"2-4字分類","summary":"100字以內摘要","audience":["對象1","對象2"],"url":"完整網址或媒體首頁","buzz":數字0到10,"userAdded":false}]`;
+
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({ model:'claude-sonnet-4-20250514', max_tokens:1000,
+        tools:[{type:'web_search_20250305',name:'web_search'}],
+        messages:[{role:'user',content:prompt}]
+      })
+    });
+    const data=await res.json();
+    const text=(data.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');
+    let parsed=[];
+    try { const m=text.replace(/```json|```/g,'').match(/\[[\s\S]*\]/); if(m) parsed=JSON.parse(m[0]); } catch(e){}
+
+    if(parsed.length>0){
+      newsStore=[...parsed];
+      setStatus('',`找到 ${parsed.length} 則「${keyword}」相關新聞`);
+      renderNews(newsStore,keyword);
+    } else {
+      const filtered=newsStore.filter(n=>n.title.includes(keyword)||n.summary.includes(keyword)||n.tag.includes(keyword));
+      if(filtered.length>0){ setStatus('',`精選中找到 ${filtered.length} 則相關結果`); renderNews(newsStore,keyword); }
+      else { setStatus('',`「${keyword}」暫無結果，顯示今日精選`); loadDefaultNews(); }
+    }
+  } catch(err){
+    document.getElementById('newsContainer').innerHTML=`<div class="error-banner">⚠️ AI 搜尋無法連線，已顯示今日精選</div>`;
+    setTimeout(loadDefaultNews,500);
+  }
+  btn.classList.remove('loading'); btn.textContent='搜尋今日新聞';
+}
+
+// ── RENDER BUZZ ──
+function renderBuzz(items){
+  const top=[...items].sort((a,b)=>b.buzz-a.buzz)[0];
+  if(!top) return;
+  const level=top.buzz>=8?'🔴 極高':top.buzz>=6?'🟠 高':'🟡 中等';
+  document.getElementById('buzzContainer').innerHTML=`
+    <div class="buzz-card">
+      <div class="buzz-badge">📡 今日聲量最高</div>
+      <div class="buzz-title"><a href="${top.url}" target="_blank">${top.title}</a></div>
+      <div class="buzz-desc">${getBuzzAnalysis(top)}<br><br>建議追蹤：關注後續教育部與學校的處置結果，以及相關法規修正進展。</div>
+      <div class="buzz-metrics">
+        <div class="metric"><span class="metric-label">聲量指數</span><span class="metric-val">${top.buzz}</span><span class="metric-sub">滿分 10</span></div>
+        <div class="metric"><span class="metric-label">關注程度</span><span class="metric-val">${level}</span><span class="metric-sub">社群討論</span></div>
+        <div class="metric"><span class="metric-label">分類</span><span class="metric-val" style="font-size:13px;padding-top:4px">${top.tag}</span></div>
+        <div class="metric" style="margin-left:auto"><span class="metric-label">來源</span><span class="metric-val" style="font-size:12px;padding-top:4px">${top.source}</span><span class="metric-sub">${top.date}</span></div>
+      </div>
+    </div>`;
+}
+
+function getBuzzAnalysis(item){
+  const map={'校園倫理':'涉及校園權力結構、學術倫理與學生人權，在社群平台引發廣泛討論，各方持續關注後續懲處是否落實。','升學制度':'每年學測後升學議題必然引發熱烈討論，家長與學生高度關注選系方向與未來就業趨勢。','選系趨勢':'在 AI 衝擊就業市場的背景下，文組選系建議引發廣泛轉發與討論。','特殊教育':'特教家長社群高度關注，涉及融合教育政策對孩子實際學習的影響，具長期追蹤價值。','教育平權':'城鄉差距議題長期受到關注，企業與學校合作模式獲得正面迴響。'};
+  return map[item.tag]||'此議題涉及多方利益，持續受到社群關注。';
+}
+
+// ── CWK DATA ──
+const cwkTopicData={
+  '校園倫理':{cwkFit:92,angle:'保護孩子視角',bodyText:'台師大女足抽血案涉案教授復出任教一事，揭示了校園懲處機制存在明顯制度漏洞。此案不只是大學生的議題——它讓所有家長重新思考：當孩子在學校遭遇不當對待，制度保障是否真的有效？這正是親子天下讀者最想深入理解的核心問題。',ideas:['當學校的懲處「有名無實」——家長如何判斷制度是否真的保護孩子？','體育校隊的權力結構：孩子說「我不想參加」，父母怎麼支持他？','親愛的孩子，遇到這樣的老師你可以說 No：5 個實際對話練習','專家解析：停聘程序為何這麼難？台灣教師懲處制度完整圖解'],urgency:'🔴 立即',shareability:'極高',readerResonance:'家長 / 大學生家長 / 教師'},
+  '升學制度':{cwkFit:84,angle:'未來準備視角',bodyText:'每年學測後都是親子天下的黃金流量期。成大跨域學制提供了一個具體案例，說明大學如何打破傳統框架回應 AI 時代。對正在選填志願的家庭而言，這是選擇大學時「要問哪些問題」的實用指南。',ideas:['選大學不只看排名：學測後，親子一起問這 5 個問題','你的孩子是「跨域型學習者」嗎？3 個特質對照表','成大、台大、清大怎麼選？2026 各校跨域制度完整比較','當文理分組的意義消失了：高中老師這樣引導學生面對未來'],urgency:'🟠 本週',shareability:'高',readerResonance:'國高中家長 / 準大學生'},
+  '選系趨勢':{cwkFit:80,angle:'AI 時代育兒觀',bodyText:'「選理科比較有用」的集體迷思正在 AI 浪潮中被重新檢視。文組科系在 AI 輔助下反而具備詮釋、敘事、人文判斷等稀缺能力，這個觀點對許多家長極具啟發性。',ideas:['不要再說文組沒前途！AI 時代 5 種文科超能力','當孩子說想讀歷史系，這位媽媽這樣回應他','給文組孩子的家長：你最擔心的那件事，AI 時代反而是優勢','黃仁勳說的「AI 贏家」是怎樣的人？不是你以為的那種'],urgency:'🟠 本週',shareability:'高',readerResonance:'國高中家長 / 文組學生'},
+  '特殊教育':{cwkFit:75,angle:'家長實務視角',bodyText:'特教生增加、班級調降人數的政策，牽動的不只是特教家庭，也讓普通班家長感到壓力。「融合教育到底對誰好？」是台灣許多家長的真實疑問，親子天下最擅長做的，正是幫不同立場的家長找到共同理解的起點。',ideas:['融合教育是什麼？普通班家長最想知道的 6 件事','我家孩子班上有特教生：該怎麼引導孩子理解與尊重？','從家長到倡議者：一位特教媽媽的 10 年記事','班級人數要降了，老師說這對特教生是好消息，但⋯⋯'],urgency:'🟡 近期',shareability:'中高',readerResonance:'特教家長 / 普通班家長 / 教師'},
+  '教育平權':{cwkFit:68,angle:'社會責任視角',bodyText:'七家企業認養偏鄉學校的故事，是一則具溫度的正向新聞。要讓親子天下讀者產生共鳴，需要從「我能做什麼」的角度切入，結合讀者行動，讓孩子理解資源不平等。',ideas:['跟孩子一起做：3 個在家就能支持偏鄉教育的小事','住在台北的孩子不知道的事：偏鄉學校的一天','讓孩子看見不同的台灣：一次改變世界觀的偏鄉小旅行','數位落差不只是設備問題：一個花蓮小孩的學習故事'],urgency:'🟡 近期',shareability:'中',readerResonance:'關心社會議題的家長'}
+};
+
+function getCwkFit(item){
+  if(cwkTopicData[item.tag]) return cwkTopicData[item.tag].cwkFit;
+  return Math.min(95, Math.round(item.buzz * 8.5 + 10));
+}
+
+// ── RENDER CWK ──
+function renderCwkRank(items){
+  if(!items||items.length===0) return;
+  const ranked=[...items].map(item=>({...item, cwkFit:getCwkFit(item)})).sort((a,b)=>b.cwkFit-a.cwkFit);
+
+  document.getElementById('cwkRankList').innerHTML=`
+    <div style="font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:12px;">📊 今日議題聲量 × 親子天下適合度排行</div>
+    <div class="rank-list">${ranked.map((item,i)=>`
+      <div class="rank-item rank-${i+1}" onclick="showCwkRec(${i},'${encodeURIComponent(JSON.stringify(ranked))}')" id="rankItem-${i}">
+        <div class="rank-num">${i+1}</div>
+        <div class="rank-content">
+          <div class="rank-title">${item.title}</div>
+          <div class="rank-tag-row">
+            <span class="rank-tag">${item.tag}</span>
+            <span class="rank-cwk-fit">適合度 ${item.cwkFit}%</span>
+            <span style="font-size:10px;color:var(--muted);">${cwkTopicData[item.tag]?cwkTopicData[item.tag].urgency:''}</span>
+          </div>
+        </div>
+        <div class="rank-score-col">
+          <div class="rank-score-num">${item.buzz}</div>
+          <div class="rank-score-bar"><div class="rank-score-fill" style="width:${item.buzz*10}%"></div></div>
+          <div style="font-size:9px;color:var(--muted);margin-top:2px;">聲量指數</div>
+        </div>
+      </div>`).join('')}
+    </div>`;
+
+  window._cwkRanked=ranked;
+  setTimeout(()=>showCwkRec(0, JSON.stringify(ranked)),300);
+}
+
+function showCwkRec(idx, rankedJson){
+  const items=window._cwkRanked||(rankedJson?JSON.parse(decodeURIComponent(rankedJson)):[]);
+  if(!items||!items[idx]) return;
+  const item=items[idx];
+  window._cwkRanked=items;
+
+  document.querySelectorAll('.rank-item').forEach(el=>el.classList.remove('selected'));
+  const el=document.getElementById('rankItem-'+idx);
+  if(el) el.classList.add('selected');
+
+  const d=cwkTopicData[item.tag]||{angle:'教育觀察視角',bodyText:item.summary,ideas:['可從家長視角深入此議題','可做專家訪談深度報導','可整理家長實用行動指南','可做讀者故事徵集企劃'],urgency:'🟡 近期',shareability:'中',readerResonance:'一般家長'};
+  const panel=document.getElementById('cwkRecPanel');
+  panel.style.display='block';
+  panel.innerHTML=`
+    <div class="cwk-rec-panel">
+      <div class="cwk-rec-topic">${item.title}</div>
+      <div class="cwk-rec-why">💡 ${d.angle} ── 為什麼今天適合這篇？</div>
+      <div class="cwk-rec-body">${d.bodyText}</div>
+      <div class="cwk-article-ideas">
+        <div class="cwk-ideas-label">✏️ 建議文章方向（4 個角度）</div>
+        ${d.ideas.map((idea,i)=>`<div class="idea-item"><div class="idea-icon">${i+1}</div><div>${idea}</div></div>`).join('')}
+      </div>
+      <div class="cwk-metrics-row">
+        <div class="cwk-metric-chip"><span class="chip-label">親子天下適合度</span><span class="chip-val">${item.cwkFit}%</span></div>
+        <div class="cwk-metric-chip"><span class="chip-label">網路聲量指數</span><span class="chip-val">${item.buzz} / 10</span></div>
+        <div class="cwk-metric-chip"><span class="chip-label">分享潛力</span><span class="chip-val">${d.shareability}</span></div>
+        <div class="cwk-metric-chip"><span class="chip-label">發布時機</span><span class="chip-val" style="font-size:12px">${d.urgency}</span></div>
+        <div class="cwk-metric-chip"><span class="chip-label">主要讀者</span><span class="chip-val" style="font-size:11px;padding-top:3px">${d.readerResonance}</span></div>
+      </div>
+      <button class="cwk-generate-btn" id="genBtn-${idx}" onclick="generateOutline(${idx})">
+        ✨ AI 生成完整文章大綱
+      </button>
+      <div id="cwkOut-${idx}" style="margin-top:14px;"></div>
+    </div>`;
+  panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+async function generateOutline(idx){
+  const items=window._cwkRanked;
+  const item=items[idx];
+  const d=cwkTopicData[item.tag];
+  const bestIdea=d?d.ideas[0]:item.title;
+  const btn=document.getElementById('genBtn-'+idx);
+  btn.disabled=true; btn.textContent='⏳ AI 正在生成…';
+  const out=document.getElementById('cwkOut-'+idx);
+  out.innerHTML=`<div style="background:white;border:1px solid var(--cwk-border);padding:14px 18px;text-align:center;color:var(--muted);font-size:13px;border-radius:4px;"><div style="display:flex;align-items:center;justify-content:center;gap:8px;"><div style="width:14px;height:14px;border:2px solid var(--cwk-border);border-top-color:var(--cwk-green);border-radius:50%;animation:spin 0.8s linear infinite;"></div>AI 正在為親子天下生成完整文章大綱…</div></div>`;
+  try {
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,
+        messages:[{role:'user',content:`你是親子天下雜誌的資深編輯。請根據以下新聞議題，為親子天下社群（台灣 30-45 歲家長）生成一篇完整的文章大綱。\n\n新聞主題：${item.title}\n建議文章方向：${bestIdea}\n\n請用純文字（不要 markdown ** 符號）依序輸出：\n【文章標題】\n【副標題】\n【開場段落】（2-3句共鳴情境）\n【文章架構】段落1-4 各有標題與方向\n【結尾行動呼籲】\n【建議配圖方向】\n【預估閱讀時間】\n【最佳發布時段】`}]
+      })
+    });
+    const data=await res.json();
+    const text=(data.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');
+    out.innerHTML=`<div style="background:white;border:1px solid var(--cwk-border);padding:20px 22px;border-radius:4px;animation:fadeUp 0.3s ease both;"><div style="font-size:11px;font-weight:700;letter-spacing:2px;color:var(--cwk-green);margin-bottom:12px;text-transform:uppercase;">AI 生成文章大綱</div><div style="font-size:13px;line-height:2.05;color:var(--ink);white-space:pre-wrap;">${text.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div><div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--cwk-border);font-size:11px;color:var(--muted);">⚠️ AI 生成內容僅供編輯團隊參考，請審閱調整後使用</div></div>`;
+  } catch(e) {
+    out.innerHTML=`<div class="error-banner">⚠️ AI 生成暫時無法連線，請稍後再試</div>`;
+  }
+  btn.disabled=false; btn.textContent='✨ AI 生成完整文章大綱';
+}
+
+
+// ── DRAFT FEATURE ──
+
+// After renderNews, also refresh quickfill list
+const _origRenderNews = renderNews;
+renderNews = function(items, keyword='') {
+  _origRenderNews(items, keyword);
+  refreshQuickfill(items);
+};
+
+function refreshQuickfill(items) {
+  const wrap = document.getElementById('draftQuickfill');
+  const list = document.getElementById('quickfillList');
+  if (!items || items.length === 0) { wrap.style.display='none'; return; }
+  wrap.style.display = 'block';
+  list.innerHTML = items.map((n,i) => `
+    <div class="quickfill-item" onclick="fillDraftTopic('${n.title.replace(/'/g,"\\'")}','${n.tag}')">
+      <span class="quickfill-tag">${n.tag}</span>
+      <span>${n.title}</span>
+    </div>`).join('');
+}
+
+function fillDraftTopic(title, tag) {
+  document.getElementById('draftTopic').value = title;
+  document.getElementById('draftAngle').value = '';
+  // Switch to draft tab
+  switchTab('draft', document.querySelector('[data-tab="draft"]'));
+  document.getElementById('draftTopic').focus();
+}
+
+async function startDraftSearch() {
+  const topic = document.getElementById('draftTopic').value.trim();
+  if (!topic) {
+    document.getElementById('draftTopic').focus();
+    document.getElementById('draftTopic').style.borderColor = 'var(--accent)';
+    setTimeout(()=>{ document.getElementById('draftTopic').style.borderColor=''; }, 1500);
+    return;
+  }
+
+  const angle = document.getElementById('draftAngle').value.trim();
+  const readers = [...document.querySelectorAll('.chip-check input:checked')].map(c=>c.value).join('、') || '家長';
+  const draftType = document.querySelector('input[name="draftType"]:checked').value;
+  const typeLabel = {breaking:'即時新聞',explainer:'深度解析',guide:'家長行動指南'}[draftType];
+
+  // Show progress
+  document.getElementById('draftStep1').style.display = 'none';
+  document.getElementById('draftProgress').style.display = 'block';
+  document.getElementById('draftOutput').style.display = 'none';
+
+  const setProgDone = (n) => {
+    const el = document.getElementById('prog'+n);
+    el.classList.remove('active');
+    el.classList.add('done');
+    el.querySelector('.prog-dot').className = 'prog-dot done';
+    el.querySelector('.prog-text').textContent = el.querySelector('.prog-text').textContent.replace(/中.*/, '✓');
+    if (n < 3) {
+      const next = document.getElementById('prog'+(n+1));
+      next.classList.add('active');
+      next.querySelector('.prog-dot').className = 'prog-dot active';
+    }
+  };
+
+  const todayStr = today.toLocaleDateString('zh-TW');
+
+  try {
+    // Step 1 → Step 2
+    await new Promise(r => setTimeout(r, 800));
+    setProgDone(1);
+    await new Promise(r => setTimeout(r, 600));
+    setProgDone(2);
+
+    // Build prompt
+    const typePrompts = {
+      breaking: `請以即時新聞格式撰寫，開門見山，倒金字塔結構，重點前置。`,
+      explainer: `請以深度解析格式撰寫，提供背景脈絡、多方觀點、數據佐證，適合深度閱讀。`,
+      guide: `請以家長行動指南格式撰寫，著重「家長能做什麼」，提供具體可操作的建議步驟。`
+    };
+
+    const prompt = `你是親子天下媒體中心的資深記者，專長台灣教育教養新聞。今天是 ${todayStr}。
+
+請針對以下選題，先用 web_search 工具搜尋最新相關資訊（至少搜尋 2-3 次，取得最新報導、官方回應、專家意見），再撰寫一篇完整的新聞草稿。
+
+【選題】${topic}
+${angle ? `【新聞角度】${angle}` : ''}
+【目標讀者】${readers}
+【文章類型】${typeLabel}
+${typePrompts[draftType]}
+
+撰寫規格（請嚴格遵守）：
+- 全文約 1000 字（繁體中文）
+- 符合 SEO 與 AIEO（AI Engine Optimization）最佳實踐
+- 必須包含以下結構，用 HTML 標籤輸出：
+
+<h1>【SEO 優化標題，含核心關鍵字，60字以內】</h1>
+
+<div class="article-meta">
+  <span>📅 ${todayStr}</span>
+  <span>🏷️ 分類標籤</span>
+  <span>⏱️ 閱讀時間：X 分鐘</span>
+</div>
+
+<div class="article-lead">【前言／導言：2-3句，說明新聞核心事實與重要性，含主要關鍵字】</div>
+
+<h2>【第一段標題：核心事實】</h2>
+<p>【內文 200-250 字，包含 5W1H：何人、何事、何時、何地、為何、如何】</p>
+
+<h2>【第二段標題：背景脈絡或事件經過】</h2>
+<p>【內文 200-250 字，補充背景、數據、政策依據】</p>
+
+<h2>【第三段標題：各方回應或影響分析】</h2>
+<p>【內文 200-250 字，引述官方、專家或當事人說法】</p>
+
+<h2>【第四段標題：對家長/讀者的影響與建議】</h2>
+<p>【內文 150-200 字，具體說明讀者應知道或可以採取的行動】</p>
+
+<p>【結語：1-2句，點出後續觀察重點或行動呼籲】</p>
+
+然後另外提供（用 JSON 格式，放在 ===SEO_DATA=== 和 ===END_SEO=== 之間）：
+===SEO_DATA===
+{
+  "seoTitle": "優化版 SEO 標題（60字內）",
+  "metaDescription": "Meta 描述（120-150字，含核心關鍵字）",
+  "keywords": ["關鍵字1","關鍵字2","關鍵字3","關鍵字4","關鍵字5"],
+  "aieoSummary": "AIEO 摘要句（直接回答「什麼是XXX」或「XXX怎麼辦」，30字內）",
+  "wordCount": 字數數字,
+  "readTime": 分鐘數字
+}
+===END_SEO===`;
+
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 3000,
+        tools: [{ type: 'web_search_20250305', name: 'web_search' }],
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+
+    const data = await res.json();
+    const fullText = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+
+    setProgDone(3);
+    await new Promise(r => setTimeout(r, 400));
+
+    // Parse article HTML and SEO data
+    const seoMatch = fullText.match(/===SEO_DATA===\s*([\s\S]*?)\s*===END_SEO===/);
+    let seoData = null;
+    if (seoMatch) {
+      try { seoData = JSON.parse(seoMatch[1].trim()); } catch(e) {}
+    }
+
+    // Article is everything before ===SEO_DATA=== 
+    let articleHTML = fullText.replace(/===SEO_DATA===[\s\S]*?===END_SEO===/g, '').trim();
+
+    // Clean up any markdown code fences
+    articleHTML = articleHTML.replace(/```html\n?/g, '').replace(/```\n?/g, '').trim();
+
+    // Show output
+    document.getElementById('draftProgress').style.display = 'none';
+    document.getElementById('draftOutput').style.display = 'block';
+
+    // Meta bar
+    document.getElementById('draftOutputMeta').innerHTML = `
+      <strong>「${topic}」</strong> 的${typeLabel}草稿 ·
+      ${seoData ? `約 ${seoData.wordCount || '~1000'} 字 · 預估閱讀 ${seoData.readTime || '4'} 分鐘` : '約 1000 字'}
+      <span style="margin-left:6px;font-size:10px;background:#d1fae5;color:#065f46;padding:1px 7px;border-radius:3px;font-weight:700;">AI 草稿</span>`;
+
+    // Article
+    document.getElementById('draftArticleBox').innerHTML = articleHTML;
+
+    // SEO panel
+    if (seoData) {
+      document.getElementById('draftSeoPanel').innerHTML = `
+        <div class="seo-panel-title">📊 SEO / AIEO 資訊總覽</div>
+        <div class="seo-items">
+          <div class="seo-item"><span class="seo-label">SEO 標題</span><span class="seo-val">${seoData.seoTitle || '—'}</span></div>
+          <div class="seo-item"><span class="seo-label">Meta 描述</span><span class="seo-val">${seoData.metaDescription || '—'}</span></div>
+          <div class="seo-item"><span class="seo-label">AIEO 摘要句</span><span class="seo-val" style="font-weight:700;color:var(--cwk-green);">${seoData.aieoSummary || '—'}</span></div>
+          <div class="seo-item">
+            <span class="seo-label">核心關鍵字</span>
+            <div class="seo-keywords">${(seoData.keywords||[]).map(k=>`<span class="seo-kw">${k}</span>`).join('')}</div>
+          </div>
+        </div>`;
+      document.getElementById('draftSeoPanel').style.display = 'block';
+    } else {
+      document.getElementById('draftSeoPanel').style.display = 'none';
+    }
+
+    // Store for copy
+    window._draftText = document.getElementById('draftArticleBox').innerText;
+
+  } catch(e) {
+    document.getElementById('draftProgress').style.display = 'none';
+    document.getElementById('draftStep1').style.display = 'block';
+    document.getElementById('draftStep1').innerHTML += `<div class="error-banner" style="margin-top:12px;">⚠️ 草稿生成失敗，請確認網路連線後重試。</div>`;
+    console.error(e);
+  }
+}
+
+function resetDraft() {
+  document.getElementById('draftOutput').style.display = 'none';
+  document.getElementById('draftProgress').style.display = 'none';
+  document.getElementById('draftStep1').style.display = 'block';
+  // Reset progress dots
+  ['prog1','prog2','prog3'].forEach((id,i) => {
+    const el = document.getElementById(id);
+    el.className = 'prog-step' + (i===0?' active':'');
+    el.querySelector('.prog-dot').className = 'prog-dot' + (i===0?' active':'');
+  });
+  document.getElementById('draftSearchBtn').disabled = false;
+  refreshQuickfill(newsStore);
+}
+
+async function copyDraft() {
+  const box = document.getElementById('draftArticleBox');
+  const text = box.innerText;
+  try {
+    await navigator.clipboard.writeText(text);
+    const btn = document.querySelector('.copy-btn');
+    btn.textContent = '✓ 已複製';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> 複製全文'; btn.classList.remove('copied'); }, 2000);
+  } catch(e) { alert('請手動選取文章後複製'); }
+}
+
+function setStatus(type,msg){
+  document.getElementById('statusText').textContent=msg;
+  document.getElementById('statusDot').className='status-dot'+(type==='active'?' active':'');
+}
+
+// ── KEYBOARD ──
+document.getElementById('searchInput').addEventListener('keydown',e=>{ if(e.key==='Enter') runSearch(); });
+
+// ── AUTO LOAD ──
+window.addEventListener('load',()=>{ setTimeout(loadDefaultNews,300); });
+</script>
+</body>
+</html>
